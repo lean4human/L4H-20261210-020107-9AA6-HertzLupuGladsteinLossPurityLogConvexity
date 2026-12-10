@@ -5,8 +5,8 @@ open scoped BigOperators ENNReal InnerProductSpace
 /- The tensor and Fock expansion below are adapted from TrureTuring,
 revision 127a4c4469f9961df7d842b65d95551a569210a7, BeamSplitter.lean. -/
 
-abbrev HertzLossPurity.Fock := lp (fun _ : ℕ => ℂ) 2
-abbrev HertzLossPurity.TwoModes := lp (fun _ : ℕ => HertzLossPurity.Fock) 2
+noncomputable abbrev HertzLossPurity.Fock := lp (fun _ : ℕ => ℂ) 2
+noncomputable abbrev HertzLossPurity.TwoModes := lp (fun _ : ℕ => HertzLossPurity.Fock) 2
 abbrev HertzLossPurity.Operator := HertzLossPurity.Fock →L[ℂ] HertzLossPurity.Fock
 abbrev HertzLossPurity.Transmission := Set.Icc (0 : ℝ) 1
 abbrev HertzLossPurity.Splitters := HertzLossPurity.Transmission →

@@ -24,6 +24,22 @@ The purity is the positive real sum of the Fock-basis trace of $\rho_T^2$.
 
 $$P_\rho(T)=\sum_{n=0}^{\infty}\langle n|\rho_T^2|n\rangle>0.$$
 
+## Source attribution
+
+Authors: Anaelle Hertz, Noah Lupu-Gladstein, Khabat Heshami, Aaron Z. Goldberg
+
+Location: arXiv:2501.02047v1, §III, PDF p. 5, Conjecture 7 and Eq. (26). The loss channel is Eq. (2), §I.A, PDF p. 2.
+
+Hertz, Lupu-Gladstein, Heshami, and Goldberg pose Conjecture 7 and give a log-convexity inequality in a modified parameter in Eq. (27). The cited TrureTuring declaration refutes log-convexity in the original transmission probability with a finite mixture of three Fock states. This mixture is an input state covered by Conjecture 7.
+
+Hertz、Lupu-Gladstein、Heshami 与 Goldberg 提出猜想 7，并在式 (27) 给出改用另一参数后的对数凸性不等式。所引 TrureTuring 声明用三个 Fock 态的有限混合否证关于原透射概率的对数凸性。该混合态属于猜想 7 的输入范围。
+
+Previous manuscript commit: `95486b43e54a765c120a7fa0cd6824fc13655c9f`
+
+## 中文题面
+
+对于任意单模输入态 $\rho$，输出态的纯度 $P_\rho(T)=\operatorname{Tr}(\rho_T^2)$ 是否关于透射概率 $T$ 在 $[0,1]$ 上对数凸？也就是说，$T\mapsto\log P_\rho(T)$ 是否在 $[0,1]$ 上为凸函数？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
