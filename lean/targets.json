@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020107-9AA6-HertzLupuGladsteinLossPurityLogConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the output purity $P_\\rho(T)=\\operatorname{Tr}(\\rho_T^2)$ log-convex in the transmission probability $T$ on $[0,1]$ for every single-mode input state $\\rho$? In other words, is $T\\mapsto\\log P_\\rho(T)$ convex on $[0,1]$?",
+          "title": "Hertz–Lupu-Gladstein–Heshami–Goldberg Conjecture 7 on log-convexity of purity under optical loss",
+          "value": "The conjecture asks whether the order-two Rényi entropy of a single-mode state after vacuum loss is concave in the transmission probability."
+        },
+        "zh": {
+          "statement": "对于任意单模输入态 $\\rho$，输出态的纯度 $P_\\rho(T)=\\operatorname{Tr}(\\rho_T^2)$ 是否关于透射概率 $T$ 在 $[0,1]$ 上对数凸？也就是说，$T\\mapsto\\log P_\\rho(T)$ 是否在 $[0,1]$ 上为凸函数？",
+          "title": "Hertz–Lupu-Gladstein–Heshami–Goldberg 关于光损耗下纯度对数凸性的猜想 7",
+          "value": "该猜想等价于询问单模态通过真空损耗通道后，其二阶 Rényi 熵是否关于透射概率为凹函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anaelle Hertz",
+          "Noah Lupu-Gladstein",
+          "Khabat Heshami",
+          "Aaron Z. Goldberg"
+        ],
+        "locator": "arXiv:2501.02047v1, §III, PDF p. 5, Conjecture 7 and Eq. (26). The loss channel is Eq. (2), §I.A, PDF p. 2.",
+        "path": "README.md",
+        "prior_credit": "Hertz, Lupu-Gladstein, Heshami, and Goldberg pose Conjecture 7 and give a log-convexity inequality in a modified parameter in Eq. (27). The cited TrureTuring declaration refutes log-convexity in the original transmission probability with a finite mixture of three Fock states. This mixture is an input state covered by Conjecture 7.\n\nHertz、Lupu-Gladstein、Heshami 与 Goldberg 提出猜想 7，并在式 (27) 给出改用另一参数后的对数凸性不等式。所引 TrureTuring 声明用三个 Fock 态的有限混合否证关于原透射概率的对数凸性。该混合态属于猜想 7 的输入范围。",
+        "revision": "95486b43e54a765c120a7fa0cd6824fc13655c9f",
+        "sha256": "1843878352fe98ba1ccf85e48bb4e47e7f638421c12cec33a9b5bed240cda655"
+      },
+      "state": "preparing",
+      "target_digest": "2b02ff04be8833085d0e7464853ba5061c021c2f32d36a765e641415669b6913"
+    }
+  }
 }
