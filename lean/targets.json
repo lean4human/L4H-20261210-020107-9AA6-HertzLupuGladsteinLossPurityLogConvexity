@@ -24,6 +24,30 @@
           "value": "该猜想等价于询问单模态通过真空损耗通道后，其二阶 Rényi 熵是否关于透射概率为凹函数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero transmission leaves vacuum in the retained mode. Unit transmission gives the input state. Both endpoints are in the convexity domain.",
+        "correspondence": {
+          "conclusion": "The real output purity is positive throughout the closed interval and the target asserts that its logarithm is convex on that interval.",
+          "correspondence": "The vacuum splitter action determines the channel in Eq. (2). The trace of the squared output fixes the same purity. Lean uses functional convexity to express the log-convexity conjecture.",
+          "definitions": "Eqs. (1)–(5) on p. 2 specify the vacuum loss channel. The frozen target models the Fock space, the splitter action, the partial trace and the trace of the squared output.",
+          "hypotheses": "The allowed inputs are positive trace-class single-mode operators of trace one, represented by countable ensembles of unit vectors with nonnegative weights summing to one. Mode two starts in vacuum.",
+          "reviewer": "site-review-4rCcA9i1uwzG-n8f2960Uw0HDFACa-8_0YmqRLohjSE",
+          "scope": "The conjecture covers pure and mixed states and both endpoints. Appendix B gives equivalent forms of the conjecture and also poses separate two-copy questions.",
+          "source_statement": "Conjecture 7 in §III, PDF p. 5, asks for log-convexity of the purity under vacuum loss for every single-mode state across the full transmission interval. Eq. (26) gives the curvature inequality."
+        },
+        "dependencies": "Correspondence uses the spectral representation of density operators, the vacuum splitter action, the partial trace and the Fock-basis trace. The fixed upstream refutation is a proof dependency.",
+        "domains": "The state space is complex single-mode Fock space, the transmission probability is real and lies in the closed unit interval, and the ensemble index type is countable.",
+        "evidence": {
+          "audit_sha256": "24e4310ce7187df08b2aaacf1c2baff4fe1993a6a869d9ec36dd7313e65c32a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b80d872426847a60efde7c602369edee07f0947b9dd03917638be2b76dffb407"
+        },
+        "nonvacuity": "The beam splitter supplies the prescribed action, and a vacuum singleton satisfies the input assumptions. The three-level witness also lies within the admitted input class.",
+        "preparer": "site-publication-95486b43e54a765c120a7fa0cd6824fc13655c9f",
+        "reviewer": "site-review-4rCcA9i1uwzG-n8f2960Uw0HDFACa-8_0YmqRLohjSE",
+        "source_sha256": "1843878352fe98ba1ccf85e48bb4e47e7f638421c12cec33a9b5bed240cda655",
+        "target_digest": "2b02ff04be8833085d0e7464853ba5061c021c2f32d36a765e641415669b6913"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -37,7 +61,7 @@
         "revision": "95486b43e54a765c120a7fa0cd6824fc13655c9f",
         "sha256": "1843878352fe98ba1ccf85e48bb4e47e7f638421c12cec33a9b5bed240cda655"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b02ff04be8833085d0e7464853ba5061c021c2f32d36a765e641415669b6913"
     }
   }
