@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite index types, zero weights and singleton pure states are included. The sum-one condition excludes an empty ensemble.",
+      "clause": "input_density_operator",
+      "conclusion": "The spectral representation of a positive trace-class operator on the separable Fock space gives an admissible countable ensemble for every density operator.",
+      "definitions": "The input space is complex ℓ² indexed by photon number. A weighted sum of the rank-one projectors represents its input density operator.",
+      "dependencies": "This correspondence uses the trace-class spectral theorem and the unit trace of a rank-one projector onto a unit vector.",
+      "hypotheses": "Nonnegative weights of sum one and unit vectors make the trace-norm sum a positive trace-class operator of trace one.",
+      "nonvacuity": "A single vacuum vector of weight one satisfies all the input assumptions. Mixtures of Fock vectors are admitted as well.",
+      "quantifiers": "The question ranges over every single-mode density operator. Lean ranges over countable index types, weights and Fock vectors.",
+      "scope_and_credit": "The four authors pose Conjecture 7 for a state subject to loss. The frozen target expresses the input class through ensembles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero transmission, the first output is vacuum. At unit transmission, the first output is the input state.",
+      "clause": "vacuum_loss",
+      "conclusion": "Summing the reduced rank-one outputs with ensemble weights gives Eq. (2), independent of the chosen representation by linearity and convergence.",
+      "definitions": "The tensor places basis 0 in mode two. The second-coordinate slices of the split vector give rank-one terms for the partial trace over that mode.",
+      "dependencies": "The identification uses the tensor with vacuum, the splitter action, the partial trace of a rank-one operator and continuity on trace-class sums.",
+      "hypotheses": "The optical environment starts in the vacuum and the second mode is discarded. The amplitude convention is the nonnegative square roots of T and 1 − T.",
+      "nonvacuity": "The squared norms of the second-mode slices sum to the split vector’s squared norm. This gives convergence of the reduced projector sum in trace norm.",
+      "quantifiers": "The channel applies to each admitted ensemble at every transmission in the closed interval, with the second input set to vacuum.",
+      "scope_and_credit": "The vacuum environment and the retained mode are those of §I.A, especially Eqs. (2) and (4) of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only surviving retained photon number is zero at T = 0 and n at T = 1. Zeroth powers have their usual value one.",
+      "clause": "vacuum_splitter_action",
+      "conclusion": "With second occupation zero the inner sum has one term. The remaining coefficients reduce to the square root of the binomial coefficient times the two amplitude powers.",
+      "definitions": "A splitter family gives a complex linear isometric equivalence at each T. Its vacuum-input Fock images are specified by fockExpansion.",
+      "dependencies": "The vacuum expansion agrees with the transform and Kraus operators in Eqs. (1) and (4). Squaring amplitudes recovers Eq. (5).",
+      "hypotheses": "Continuity of the splitter extends the specified basis images to the entire closed subspace with vacuum as the second input.",
+      "nonvacuity": "The physical splitter realizes the required basis images. The candidate gives that instance through the pinned TrureTuring beamSplitter and its Fock-action theorem.",
+      "quantifiers": "HasVacuumAction specifies the image at every allowed T and every natural Fock occupation n in the first mode.",
+      "scope_and_credit": "The paper supplies the beam splitter convention. The frozen Lean source credits TrureTuring for the tensor and Fock expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vacuum output at T = 0 has purity one. At T = 1 the trace of the squared input is the purity value.",
+      "clause": "positive_trace_purity",
+      "conclusion": "The trace sum uniquely determines P on the interval. The conclusion further makes its strict positivity explicit, so the logarithm is defined there.",
+      "definitions": "IsPurityCurve uses the Fock diagonal of the operator composed with itself. HasSum identifies the convergent trace with the complex coercion of P T.",
+      "dependencies": "The correspondence uses the orthonormal Fock basis, the squared loss operator and the convergence and uniqueness of the trace sum.",
+      "hypotheses": "The output is positive with trace one. Its squared trace is finite, and its trace-one spectrum has at least one strictly positive eigenvalue.",
+      "nonvacuity": "The Fock diagonal of a positive trace-class square has a convergent trace. For the vacuum input, its value is always one.",
+      "quantifiers": "One real function P gives the Fock trace for every T in the closed interval. Its extension outside that interval is arbitrary.",
+      "scope_and_credit": "The output purity Tr[ρ_T²] is in Conjecture 7 and Eq. (26). The frozen target records convergence and positivity explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed-interval convexity includes both endpoints through interpolation and expresses the claim without requiring two-sided endpoint derivatives.",
+      "clause": "log_convexity_on_closed_interval",
+      "conclusion": "The target asserts convexity of log purity. Where the curvature form applies, the sign agrees with (P′)² ≤ P P″ in Eq. (26).",
+      "definitions": "ConvexOn gives Jensen’s convexity inequality for Real.log of purity on the closed real interval from zero to one.",
+      "dependencies": "The clause uses the preceding vacuum action, normalized input and trace characterization. The proof wrapper specializes the input to Fin k and carries over the trace sum.",
+      "hypotheses": "The vacuum action, normalized ensemble and positive purity identify the physical input, loss channel and parameter in the conjecture.",
+      "nonvacuity": "The pinned splitter and normalized finite ensembles satisfy the hypotheses. The fixed theorem supplies a mixed three-level witness refuting the conclusion.",
+      "quantifiers": "Every allowed splitter family and normalized countable input ensemble must have its associated purity function with the convexity property.",
+      "scope_and_credit": "The four preprint authors pose Conjecture 7. Eq. (27) uses a changed parameter. The fixed TrureTuring result refutes the conjecture in the original parameter.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b80d872426847a60efde7c602369edee07f0947b9dd03917638be2b76dffb407",
+  "repository": "lean4human/L4H-20261210-020107-9AA6-HertzLupuGladsteinLossPurityLogConvexity",
+  "reviewer_operation": "site-review-4rCcA9i1uwzG-n8f2960Uw0HDFACa-8_0YmqRLohjSE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states Conjecture 7 for every single-mode state on the full closed transmission interval. The five clauses account for the input and all normalization requirements, the vacuum channel and the action which determines it, the positive convergent trace of the squared output and convexity of its logarithm. Eqs. (1)–(5) on p. 2 and Conjecture 7 with Eq. (26) on p. 5 identify these requirements. Appendix B supplies alternative formulations of this conjecture and separately formulates Conjecture 19 and the dark-port questions. The Lean target preserves the original positive assertion, whose negation is the disproof obligation.",
+  "source_digest": "1843878352fe98ba1ccf85e48bb4e47e7f638421c12cec33a9b5bed240cda655",
+  "target_id": "proposition"
+}
