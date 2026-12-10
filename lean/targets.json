@@ -34,11 +34,11 @@
         "locator": "arXiv:2501.02047v1, §III, PDF p. 5, Conjecture 7 and Eq. (26). The loss channel is Eq. (2), §I.A, PDF p. 2.",
         "path": "README.md",
         "prior_credit": "Hertz, Lupu-Gladstein, Heshami, and Goldberg pose Conjecture 7 and give a log-convexity inequality in a modified parameter in Eq. (27). The cited TrureTuring declaration refutes log-convexity in the original transmission probability with a finite mixture of three Fock states. This mixture is an input state covered by Conjecture 7.\n\nHertz、Lupu-Gladstein、Heshami 与 Goldberg 提出猜想 7，并在式 (27) 给出改用另一参数后的对数凸性不等式。所引 TrureTuring 声明用三个 Fock 态的有限混合否证关于原透射概率的对数凸性。该混合态属于猜想 7 的输入范围。",
-        "revision": "95486b43e54a765c120a7fa0cd6824fc13655c9f",
-        "sha256": "1843878352fe98ba1ccf85e48bb4e47e7f638421c12cec33a9b5bed240cda655"
+        "revision": "a19cb613e4552702ddc9df308fffd558ee924855",
+        "sha256": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2"
       },
       "state": "preparing",
-      "target_digest": "2b02ff04be8833085d0e7464853ba5061c021c2f32d36a765e641415669b6913"
+      "target_digest": "c49f39f51e1670bafb4b60cdfbb9ad8af7450106de10bc1e6fbb63b1c77d7637"
     }
   }
 }
