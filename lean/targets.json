@@ -24,6 +24,30 @@
           "value": "该猜想等价于询问单模态通过真空损耗通道后，其二阶 Rényi 熵是否关于透射概率为凹函数。"
         }
       },
+      "review": {
+        "boundary_cases": "At T=0 the first output is the vacuum and at T=1 it is the input. Both endpoint purity values are positive. The target expresses closed-interval convexity without derivative premises.",
+        "correspondence": {
+          "conclusion": "The trace of the squared output has a positive real value, and the logarithm of that value as a function of transmission is convex on the closed unit interval.",
+          "correspondence": "The Fock vacuum action yields the binomial amplitude expansion. Taking the second-mode partial trace and summing over the ensemble gives the output of Eq. (2). Jensen convexity expresses the conjecture including its endpoints.",
+          "definitions": "Paper §I.A, Eqs. (1)–(2), fixes the vacuum-input beam splitter and trace over the second mode. The frozen target implements this channel on complex Fock coordinates.",
+          "hypotheses": "Every single-mode density operator is included through countable normalized ensembles. Weight nonnegativity, total weight one, and unit vectors are all explicit in the target.",
+          "reviewer": "site-review-S9GYHUjogI7xDT7FIAaa9N2nbEvOhjRAgGIOR9i6CIg",
+          "scope": "The affirmative proposition is the full Conjecture 7 for single-mode states in the original T parameter. Conjecture 19 and its dark-port special cases have their own scopes.",
+          "source_statement": "arXiv:2501.02047v1, §III, PDF p. 5, Conjecture 7 and Eq. (26) ask for log-convexity of the purity of a state subject to loss in T ∈ [0,1]."
+        },
+        "dependencies": "The frozen target imports Mathlib and states the canonical vacuum action on the Fock basis. The separately pinned TrureTuring refutation is used by the solution candidate.",
+        "domains": "Input states are trace-one positive trace-class operators on complex single-mode Fock space. The auxiliary mode is vacuum and the original transmission T is real and in [0,1].",
+        "evidence": {
+          "audit_sha256": "4365b9de4cccde15bfec03f547f97002848ad8db4805f3e1240a8c7caf2a89d2",
+          "owner_pull_request": 2,
+          "proposal_sha256": "8589bcf18abae4df8a6613197f0a37ba0ade9ce91f5d69852b1c7940614b96ca"
+        },
+        "nonvacuity": "The canonical vacuum beam splitter gives an admissible family and unit vectors with weight one give an admissible ensemble. The finite witness used by the upstream refutation satisfies the same hypotheses.",
+        "preparer": "site-publication-a19cb613e4552702ddc9df308fffd558ee924855",
+        "reviewer": "site-review-S9GYHUjogI7xDT7FIAaa9N2nbEvOhjRAgGIOR9i6CIg",
+        "source_sha256": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2",
+        "target_digest": "c49f39f51e1670bafb4b60cdfbb9ad8af7450106de10bc1e6fbb63b1c77d7637"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -37,7 +61,7 @@
         "revision": "a19cb613e4552702ddc9df308fffd558ee924855",
         "sha256": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c49f39f51e1670bafb4b60cdfbb9ad8af7450106de10bc1e6fbb63b1c77d7637"
     }
   }

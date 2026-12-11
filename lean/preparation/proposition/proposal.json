@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The input is a positive trace-class operator of trace one on the single-mode Fock space $\\ell^2(\\mathbb N;\\mathbb C)$. It can be written as a countable ensemble $\\rho=\\sum_i p_i|\\phi_i\\rangle\\langle\\phi_i|$, where $p_i\\ge 0$, $\\sum_i p_i=1$, and $\\|\\phi_i\\|=1$.",
+      "id": "single-mode-fock-space",
+      "lean_fragment": "noncomputable abbrev HertzLossPurity.Fock := lp (fun _ : ℕ => ℂ) 2\nnoncomputable abbrev HertzLossPurity.TwoModes := lp (fun _ : ℕ => HertzLossPurity.Fock) 2\nabbrev HertzLossPurity.Operator := HertzLossPurity.Fock →L[ℂ] HertzLossPurity.Fock",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input is a positive trace-class operator of trace one on the single-mode Fock space $\\ell^2(\\mathbb N;\\mathbb C)$. It can be written as a countable ensemble $\\rho=\\sum_i p_i|\\phi_i\\rangle\\langle\\phi_i|$, where $p_i\\ge 0$, $\\sum_i p_i=1$, and $\\|\\phi_i\\|=1$.",
+      "id": "countable-state-ensemble",
+      "lean_fragment": "    ∀ (ι : Type) [Countable ι] (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock),\n      (∀ i, 0 ≤ p i) → HasSum p 1 → (∀ i, ‖φ i‖ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The loss channel mixes the input with vacuum in the second mode and traces out that mode. The transmission and reflection amplitudes are $\\sqrt T$ and $\\sqrt{1-T}$.\n\n$$\\rho_T=\\operatorname{Tr}_2\\!\\bigl[B(T)(\\rho\\otimes|0\\rangle\\langle0|)B(T)^\\dagger\\bigr].$$",
+      "id": "vacuum-loss-channel",
+      "lean_fragment": "/-- Partial trace of a pure two-mode state over its second mode. -/\nnoncomputable def HertzLossPurity.partialTrace (v : HertzLossPurity.TwoModes) :\n    HertzLossPurity.Operator :=\n  ∑' j : ℕ, InnerProductSpace.rankOne ℂ (v j) (v j)\n\n/-- Vacuum loss applied to a state described by a countable pure-state ensemble. -/\nnoncomputable def HertzLossPurity.loss {ι : Type} (B : HertzLossPurity.Splitters)\n    (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock)\n    (T : HertzLossPurity.Transmission) : HertzLossPurity.Operator :=\n  ∑' i, (p i : ℂ) • HertzLossPurity.partialTrace\n    (B T (HertzLossPurity.tensor (φ i) (HertzLossPurity.basis 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The action of the linear isometry on the vacuum-input subspace is determined by its values on the Fock vectors.\n\n$$B(T)|n,0\\rangle=\\sum_{j=0}^{n}\\sqrt{\\binom{n}{j}}(\\sqrt T)^j(\\sqrt{1-T})^{n-j}|j,n-j\\rangle.$$",
+      "id": "vacuum-splitter-action",
+      "lean_fragment": "/-- Fock expansion with transmission amplitude t and reflection amplitude r. -/\nnoncomputable def HertzLossPurity.fockExpansion (t r : ℝ) (m n : ℕ) : HertzLossPurity.TwoModes :=\n  ∑ i : Fin (m + 1), ∑ j : Fin (n + 1),\n    (((m.choose i : ℝ) * (n.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (n - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (n - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (n.factorial : ℝ)) : ℝ) : ℂ) •\n      HertzLossPurity.fockPair (i + j) (m - i + (n - j))\n\n/-- The action on the vacuum input determines the splitter on that input subspace. -/\ndef HertzLossPurity.HasVacuumAction (B : HertzLossPurity.Splitters) : Prop :=\n  ∀ (T : HertzLossPurity.Transmission) (n : ℕ),\n    B T (HertzLossPurity.fockPair n 0) =\n      HertzLossPurity.fockExpansion (Real.sqrt T.1) (Real.sqrt (1 - T.1)) n 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The purity is the positive real sum of the Fock-basis trace of $\\rho_T^2$.\n\n$$P_\\rho(T)=\\sum_{n=0}^{\\infty}\\langle n|\\rho_T^2|n\\rangle>0.$$",
+      "id": "purity-trace-and-positivity",
+      "lean_fragment": "/-- The Fock-basis trace of the squared output converges to the real value P(T). -/\ndef HertzLossPurity.IsPurityCurve {ι : Type} (B : HertzLossPurity.Splitters)\n    (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock) (P : ℝ → ℝ) : Prop :=\n  ∀ (T : HertzLossPurity.Transmission),\n    let ρ := HertzLossPurity.loss B p φ T\n    HasSum (fun n : ℕ => inner ℂ (HertzLossPurity.basis n)\n      ((ρ ∘L ρ) (HertzLossPurity.basis n))) (P T.1 : ℂ)\n\n/-- Conjecture 7 of arXiv:2501.02047v1, with single-mode states given by pure-state ensembles. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (B : HertzLossPurity.Splitters), HertzLossPurity.HasVacuumAction B →\n    ∀ (ι : Type) [Countable ι] (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock),\n      (∀ i, 0 ≤ p i) → HasSum p 1 → (∀ i, ‖φ i‖ = 1) →\n      ∃ P : ℝ → ℝ, HertzLossPurity.IsPurityCurve B p φ P ∧\n        (∀ T ∈ Set.Icc (0 : ℝ) 1, 0 < P T) ∧\n        ConvexOn ℝ (Set.Icc (0 : ℝ) 1) (fun T => Real.log (P T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the output purity $P_\\rho(T)=\\operatorname{Tr}(\\rho_T^2)$ log-convex in the transmission probability $T$ on $[0,1]$ for every single-mode input state $\\rho$? In other words, is $T\\mapsto\\log P_\\rho(T)$ convex on $[0,1]$?",
+      "id": "log-convexity-in-transmission",
+      "lean_fragment": "/-- Conjecture 7 of arXiv:2501.02047v1, with single-mode states given by pure-state ensembles. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (B : HertzLossPurity.Splitters), HertzLossPurity.HasVacuumAction B →\n    ∀ (ι : Type) [Countable ι] (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock),\n      (∀ i, 0 ≤ p i) → HasSum p 1 → (∀ i, ‖φ i‖ = 1) →\n      ∃ P : ℝ → ℝ, HertzLossPurity.IsPurityCurve B p φ P ∧\n        (∀ T ∈ Set.Icc (0 : ℝ) 1, 0 < P T) ∧\n        ConvexOn ℝ (Set.Icc (0 : ℝ) 1) (fun T => Real.log (P T))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a19cb613e4552702ddc9df308fffd558ee924855",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses vacuum loss and the Fock-basis trace for all countable pure-state ensembles. It asks for strict positivity and convexity of the logarithm of this purity on the full transmission interval.",
+      "credit": "Anaelle Hertz, Noah Lupu-Gladstein, Khabat Heshami and Aaron Z. Goldberg pose Conjecture 7 in arXiv:2501.02047v1. The later finite-ensemble Lean refutation is the cited TrureTuring declaration.",
+      "motivation": "The conjecture asks whether the order-two Rényi entropy after vacuum optical loss is concave in the transmission probability. The paper uses the proposed inequality when discussing extensions of its loss bounds.",
+      "statement": "Is the output purity $P_\\rho(T)=\\operatorname{Tr}(\\rho_T^2)$ log-convex in the transmission probability $T$ on $[0,1]$ for every single-mode input state $\\rho$? In other words, is $T\\mapsto\\log P_\\rho(T)$ convex on $[0,1]$?",
+      "title": "Hertz–Lupu-Gladstein–Heshami–Goldberg Conjecture 7 on log-convexity of purity under optical loss"
+    },
+    "zh": {
+      "contribution": "目标用可数纯态系综描述任意单模输入态，利用分束器和第二模偏迹定义真空损耗，并要求平方输出的迹级数收敛到正实纯度，其对数在完整的透射闭区间上为凸函数。",
+      "credit": "Anaelle Hertz、Noah Lupu-Gladstein、Khabat Heshami 与 Aaron Z. Goldberg 在 arXiv:2501.02047v1 提出猜想 7。所引 TrureTuring 固定声明后来给出了有限混合态的 Lean 否证。",
+      "motivation": "猜想询问单模态经过真空光损耗后的二阶 Rényi 熵是否关于透射概率为凹函数。论文用这一猜想讨论其损耗不等式能否推广。",
+      "statement": "对于任意单模输入态 $\\rho$，输出态的纯度 $P_\\rho(T)=\\operatorname{Tr}(\\rho_T^2)$ 是否关于透射概率 $T$ 在 $[0,1]$ 上对数凸？也就是说，$T\\mapsto\\log P_\\rho(T)$ 是否在 $[0,1]$ 上为凸函数？",
+      "title": "Hertz–Lupu-Gladstein–Heshami–Goldberg 关于光损耗下纯度对数凸性的猜想 7"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020107-9AA6-HertzLupuGladsteinLossPurityLogConvexity",
+  "review_scope": {
+    "boundary_cases": "At T=0 the first output is the vacuum and at T=1 it is the input. Both endpoint purity values are positive. The target expresses closed-interval convexity without derivative premises.",
+    "correspondence": {
+      "conclusion": "The trace of the squared output has a positive real value, and the logarithm of that value as a function of transmission is convex on the closed unit interval.",
+      "correspondence": "The Fock vacuum action yields the binomial amplitude expansion. Taking the second-mode partial trace and summing over the ensemble gives the output of Eq. (2). Jensen convexity expresses the conjecture including its endpoints.",
+      "definitions": "Paper §I.A, Eqs. (1)–(2), fixes the vacuum-input beam splitter and trace over the second mode. The frozen target implements this channel on complex Fock coordinates.",
+      "hypotheses": "Every single-mode density operator is included through countable normalized ensembles. Weight nonnegativity, total weight one, and unit vectors are all explicit in the target.",
+      "reviewer": "site-review-S9GYHUjogI7xDT7FIAaa9N2nbEvOhjRAgGIOR9i6CIg",
+      "scope": "The affirmative proposition is the full Conjecture 7 for single-mode states in the original T parameter. Conjecture 19 and its dark-port special cases have their own scopes.",
+      "source_statement": "arXiv:2501.02047v1, §III, PDF p. 5, Conjecture 7 and Eq. (26) ask for log-convexity of the purity of a state subject to loss in T ∈ [0,1]."
+    },
+    "dependencies": "The frozen target imports Mathlib and states the canonical vacuum action on the Fock basis. The separately pinned TrureTuring refutation is used by the solution candidate.",
+    "domains": "Input states are trace-one positive trace-class operators on complex single-mode Fock space. The auxiliary mode is vacuum and the original transmission T is real and in [0,1].",
+    "nonvacuity": "The canonical vacuum beam splitter gives an admissible family and unit vectors with weight one give an admissible ensemble. The finite witness used by the upstream refutation satisfies the same hypotheses.",
+    "preparer": "site-publication-a19cb613e4552702ddc9df308fffd558ee924855",
+    "reviewer": "site-review-S9GYHUjogI7xDT7FIAaa9N2nbEvOhjRAgGIOR9i6CIg",
+    "source_sha256": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2",
+    "target_digest": "c49f39f51e1670bafb4b60cdfbb9ad8af7450106de10bc1e6fbb63b1c77d7637"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anaelle Hertz",
+      "Noah Lupu-Gladstein",
+      "Khabat Heshami",
+      "Aaron Z. Goldberg"
+    ],
+    "locator": "arXiv:2501.02047v1, §III, PDF p. 5, Conjecture 7 and Eq. (26). The loss channel is Eq. (2), §I.A, PDF p. 2.",
+    "path": "README.md",
+    "prior_credit": "Hertz, Lupu-Gladstein, Heshami, and Goldberg pose Conjecture 7 and give a log-convexity inequality in a modified parameter in Eq. (27). The cited TrureTuring declaration refutes log-convexity in the original transmission probability with a finite mixture of three Fock states. This mixture is an input state covered by Conjecture 7.\n\nHertz、Lupu-Gladstein、Heshami 与 Goldberg 提出猜想 7，并在式 (27) 给出改用另一参数后的对数凸性不等式。所引 TrureTuring 声明用三个 Fock 态的有限混合否证关于原透射概率的对数凸性。该混合态属于猜想 7 的输入范围。",
+    "revision": "a19cb613e4552702ddc9df308fffd558ee924855",
+    "sha256": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2"
+  },
+  "source_digest": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2",
+  "sources": {
+    "README.md": {
+      "sha256": "33d5716c48aa9efa96b76106cbb561d5e66fe450fc760ed9cef17b7447b3eeb2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ENNReal InnerProductSpace\n\n/- The tensor and Fock expansion below are adapted from TrureTuring,\nrevision 127a4c4469f9961df7d842b65d95551a569210a7, BeamSplitter.lean. -/\n\nnoncomputable abbrev HertzLossPurity.Fock := lp (fun _ : ℕ => ℂ) 2\nnoncomputable abbrev HertzLossPurity.TwoModes := lp (fun _ : ℕ => HertzLossPurity.Fock) 2\nabbrev HertzLossPurity.Operator := HertzLossPurity.Fock →L[ℂ] HertzLossPurity.Fock\nabbrev HertzLossPurity.Transmission := Set.Icc (0 : ℝ) 1\nabbrev HertzLossPurity.Splitters := HertzLossPurity.Transmission →\n  (HertzLossPurity.TwoModes ≃ₗᵢ[ℂ] HertzLossPurity.TwoModes)\n\nnoncomputable def HertzLossPurity.basis (n : ℕ) : HertzLossPurity.Fock := lp.single 2 n 1\n\nnoncomputable def HertzLossPurity.tensor (v w : HertzLossPurity.Fock) :\n    HertzLossPurity.TwoModes := by\n  exact ⟨fun n => w n • v, by\n    apply memℓp_gen\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two]\n    have hs := lp.hasSum_norm (p := (2 : ℝ≥0∞)) (by norm_num) w\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hs\n    exact (hs.summable.mul_right (‖v‖ ^ 2)).congr (fun n => by rw [norm_smul, mul_pow])⟩\n\nnoncomputable def HertzLossPurity.fockPair (m n : ℕ) : HertzLossPurity.TwoModes :=\n  HertzLossPurity.tensor (HertzLossPurity.basis m) (HertzLossPurity.basis n)\n\n/-- Fock expansion with transmission amplitude t and reflection amplitude r. -/\nnoncomputable def HertzLossPurity.fockExpansion (t r : ℝ) (m n : ℕ) : HertzLossPurity.TwoModes :=\n  ∑ i : Fin (m + 1), ∑ j : Fin (n + 1),\n    (((m.choose i : ℝ) * (n.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (n - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (n - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (n.factorial : ℝ)) : ℝ) : ℂ) •\n      HertzLossPurity.fockPair (i + j) (m - i + (n - j))\n\n/-- The action on the vacuum input determines the splitter on that input subspace. -/\ndef HertzLossPurity.HasVacuumAction (B : HertzLossPurity.Splitters) : Prop :=\n  ∀ (T : HertzLossPurity.Transmission) (n : ℕ),\n    B T (HertzLossPurity.fockPair n 0) =\n      HertzLossPurity.fockExpansion (Real.sqrt T.1) (Real.sqrt (1 - T.1)) n 0\n\n/-- Partial trace of a pure two-mode state over its second mode. -/\nnoncomputable def HertzLossPurity.partialTrace (v : HertzLossPurity.TwoModes) :\n    HertzLossPurity.Operator :=\n  ∑' j : ℕ, InnerProductSpace.rankOne ℂ (v j) (v j)\n\n/-- Vacuum loss applied to a state described by a countable pure-state ensemble. -/\nnoncomputable def HertzLossPurity.loss {ι : Type} (B : HertzLossPurity.Splitters)\n    (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock)\n    (T : HertzLossPurity.Transmission) : HertzLossPurity.Operator :=\n  ∑' i, (p i : ℂ) • HertzLossPurity.partialTrace\n    (B T (HertzLossPurity.tensor (φ i) (HertzLossPurity.basis 0)))\n\n/-- The Fock-basis trace of the squared output converges to the real value P(T). -/\ndef HertzLossPurity.IsPurityCurve {ι : Type} (B : HertzLossPurity.Splitters)\n    (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock) (P : ℝ → ℝ) : Prop :=\n  ∀ (T : HertzLossPurity.Transmission),\n    let ρ := HertzLossPurity.loss B p φ T\n    HasSum (fun n : ℕ => inner ℂ (HertzLossPurity.basis n)\n      ((ρ ∘L ρ) (HertzLossPurity.basis n))) (P T.1 : ℂ)\n\n/-- Conjecture 7 of arXiv:2501.02047v1, with single-mode states given by pure-state ensembles. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (B : HertzLossPurity.Splitters), HertzLossPurity.HasVacuumAction B →\n    ∀ (ι : Type) [Countable ι] (p : ι → ℝ) (φ : ι → HertzLossPurity.Fock),\n      (∀ i, 0 ≤ p i) → HasSum p 1 → (∀ i, ‖φ i‖ = 1) →\n      ∃ P : ℝ → ℝ, HertzLossPurity.IsPurityCurve B p φ P ∧\n        (∀ T ∈ Set.Icc (0 : ℝ) 1, 0 < P T) ∧\n        ConvexOn ℝ (Set.Icc (0 : ℝ) 1) (fun T => Real.log (P T))\n",
+    "state": "preparing",
+    "target_digest": "c49f39f51e1670bafb4b60cdfbb9ad8af7450106de10bc1e6fbb63b1c77d7637"
+  },
+  "target_id": "proposition"
+}
